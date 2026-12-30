@@ -1,0 +1,270 @@
+/**
+ * src/styles/tornPaper.css
+ * Physical torn/ripped newspaper design system: jagged masks, deckled fiber edge layers,
+ * paper fold creases, halftone plates, serrated crêpe tape, punched staples, and ink stamps.
+ */
+
+/* --- Torn Paper Edge Masks --- */
+.clip-top-rip {
+  clip-path: polygon(
+    0% 9px, 3% 2px, 7% 9px, 11% 1px, 16% 10px, 21% 2px, 26% 8px, 31% 1px,
+    37% 10px, 43% 3px, 49% 11px, 55% 2px, 61% 9px, 67% 2px, 73% 10px, 79% 3px,
+    85% 9px, 91% 2px, 96% 8px, 100% 4px,
+    100% 100%, 0% 100%
+  );
+}
+
+.clip-bottom-rip {
+  clip-path: polygon(
+    0% 0%, 100% 0%,
+    100% calc(100% - 9px), 96% calc(100% - 2px), 91% calc(100% - 10px), 85% calc(100% - 3px),
+    79% calc(100% - 9px), 73% calc(100% - 1px), 67% calc(100% - 11px), 60% calc(100% - 3px),
+    54% calc(100% - 10px), 47% calc(100% - 2px), 41% calc(100% - 9px), 34% calc(100% - 1px),
+    27% calc(100% - 10px), 20% calc(100% - 3px), 13% calc(100% - 9px), 7% calc(100% - 2px),
+    3% calc(100% - 8px), 0% calc(100% - 3px)
+  );
+}
+
+.clip-all-edges-rip {
+  clip-path: polygon(
+    1% 2%, 7% 0.4%, 14% 2.4%, 22% 0.6%, 30% 2.2%, 39% 0.5%, 48% 2%, 57% 0.4%,
+    66% 2.4%, 75% 0.7%, 84% 2.1%, 92% 0.5%, 99% 2%,
+    99.5% 14%, 98.2% 28%, 99.6% 42%, 98.1% 57%, 99.4% 72%, 98.3% 86%, 99.3% 98%,
+    92% 99.5%, 83% 97.9%, 74% 99.4%, 65% 98%, 56% 99.6%, 46% 98%, 37% 99.5%,
+    28% 97.9%, 18% 99.4%, 9% 98%, 1% 99.2%,
+    0.5% 86%, 1.8% 71%, 0.4% 56%, 1.7% 41%, 0.5% 27%, 1.6% 13%
+  );
+}
+
+.clip-corner-tear {
+  clip-path: polygon(
+    0% 0%, 84% 0%, 87.5% 4.2%, 91% 2%, 94.5% 8%, 98% 6.5%, 100% 13%,
+    100% 100%, 93% 98.8%, 85% 99.7%, 76% 98.5%, 67% 99.6%, 57% 98.6%,
+    48% 99.7%, 38% 98.7%, 28% 99.6%, 18% 98.5%, 9% 99.5%, 0% 98.7%
+  );
+}
+
+.clip-jagged-strip {
+  clip-path: polygon(
+    0% 5.5%, 6% 1%, 13% 6.5%, 21% 0.5%, 29% 6%, 37% 1.5%, 45% 6.8%, 53% 1%,
+    61% 6.5%, 70% 1%, 78% 6.8%, 86% 1.5%, 94% 6%, 100% 2%,
+    100% 94.5%, 93% 99%, 85% 93%, 77% 99.5%, 69% 93.5%, 61% 99%, 52% 93%,
+    44% 99%, 35% 93%, 27% 99%, 19% 93.5%, 11% 99%, 4% 94%, 0% 98%
+  );
+}
+
+/* --- Paper Fiber, Oxidation & Fold Creases --- */
+.paper-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.9'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.halftone-dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1.15px);
+  background-size: 6px 6px;
+}
+
+.press-paper-surface {
+  background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 244, 0.55) 0%, transparent 55%),
+    linear-gradient(
+      178deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      transparent 48.5%,
+      rgba(90, 68, 38, 0.06) 50%,
+      rgba(255, 255, 255, 0.14) 51.2%,
+      transparent 54%,
+      rgba(86, 66, 38, 0.08) 100%
+    );
+  box-shadow:
+    inset 0 0 26px rgba(122, 92, 52, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.press-paper-backing {
+  background-color: var(--bg-paper-aged);
+}
+
+.press-drop-shadow {
+  filter:
+    drop-shadow(0 2px 3px rgba(34, 24, 12, 0.18))
+    drop-shadow(0 16px 26px var(--shadow-paper));
+}
+
+.broadsheet-double-rule {
+  border-top: 2px solid var(--ink-primary);
+  border-bottom: 1px solid var(--ink-primary);
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+/* --- Serrated Crêpe Masking Tape --- */
+.masking-tape {
+  position: relative;
+  background-color: var(--tape-bg);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  clip-path: polygon(
+    2% 0%, 97% 2%, 100% 24%, 96% 48%, 99% 74%, 96% 98%,
+    3% 100%, 0% 76%, 4% 52%, 1% 24%
+  );
+  backdrop-filter: blur(1.5px);
+  box-shadow: 0 2px 5px rgba(38, 28, 16, 0.22);
+}
+
+.masking-tape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 76%
+  );
+  transform: translateX(var(--glint-x, -15%));
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+}
+
+/* --- Metallic Press Staples with Paper Pinholes --- */
+.press-staple {
+  display: inline-block;
+  width: 26px;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e5e5e8 0%, #8a8a90 55%, #4a4a50 100%);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.press-staple::before,
+.press-staple::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(24, 18, 12, 0.45);
+}
+
+.press-staple::before {
+  left: -2px;
+}
+
+.press-staple::after {
+  right: -2px;
+}
+
+/* --- Scissor-Cut Coupon Border --- */
+.scissor-coupon {
+  border: 2px dashed var(--rule-strong);
+  position: relative;
+}
+
+/* --- Editorial Drop-Cap --- */
+.newsprint-dropcap::first-letter {
+  float: left;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 900;
+  font-size: 3.15rem;
+  line-height: 0.84;
+  padding-right: 0.55rem;
+  padding-top: 0.25rem;
+  color: var(--accent-primary);
+}
+
+/* --- Redaction Bar Hover Reveal --- */
+.redaction-reveal {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.28rem;
+  color: var(--ink-primary);
+  z-index: 1;
+}
+
+.redaction-reveal::before {
+  content: '';
+  position: absolute;
+  inset: 1px 0;
+  background: var(--ink-primary);
+  transform-origin: right center;
+  transform: scaleX(1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+  z-index: 2;
+}
+
+.group:hover .redaction-reveal::before,
+.redaction-reveal:hover::before,
+.redaction-reveal:focus-visible::before {
+  transform: scaleX(0);
+  opacity: 0.14;
+}
+
+/* --- Distressed Rubber Stamp Badges --- */
+.rubber-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.68rem;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transform: rotate(-2.5deg);
+  position: relative;
+}
+
+.rubber-stamp::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background-image: radial-gradient(var(--bg-paper) 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.85) rotate(-10deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2.5deg);
+  }
+}
+
+.animate-stamp-slam {
+  animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Reduced Motion Compliance --- */
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp-slam {
+    animation: none !important;
+  }
+  .redaction-reveal::before {
+    transform: scaleX(0) !important;
+  }
+}
