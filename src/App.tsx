@@ -7,6 +7,7 @@
  */
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -179,6 +180,8 @@ export function App() {
         open={resumeOpen}
         onClose={() => setResumeOpen(false)}
       />
+
+      <Analytics />
     </div>
   );
 }

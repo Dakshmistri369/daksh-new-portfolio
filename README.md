@@ -35,7 +35,7 @@ Interactive, tactile torn-newspaper 3D developer portfolio for **Mistri Daksh As
 ## Tech Stack
 
 - **Frontend & 3D**: React 19, TypeScript, Vite 6, Tailwind CSS, Three.js, `@react-three/fiber`, `@react-three/drei`, GSAP, Lenis, `lucide-react`
-- **Deployment & Security**: Vercel Vite hosting (`vercel.json` HTTP security headers & SPA rewrites), GitHub Actions CI + `npm audit` gate, Dependabot weekly updates, and `SECURITY.md` disclosure policy
+- **Deployment, Analytics & Security**: Vercel Vite hosting (`vercel.json` HTTP security headers & SPA rewrites), `@vercel/analytics` Web Analytics, GitHub Actions CI + `npm audit` gate, Dependabot weekly updates, and `SECURITY.md` disclosure policy
 
 ---
 
